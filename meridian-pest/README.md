@@ -14,3 +14,11 @@ Site → Forms, and Netlify can email each one to info@meridianpestteam.com
 ## Before going live
 - Confirm the county list (form dropdown, Service area section, JSON-LD `areaServed`).
 - Add the FDACS pest control license number to the footer if desired.
+
+## Security headers
+`_headers` sets HSTS, CSP, clickjacking and MIME-sniffing protection on Netlify.
+The CSP allows the page's one inline script by hash. After editing that script, regenerate:
+
+    python3 -c "import re,hashlib,base64;s=open('index.html').read();print(*(\"'sha256-\"+base64.b64encode(hashlib.sha256(b.encode()).digest()).decode()+\"'\" for b in re.findall(r'<script>(.*?)</script>',s,re.S)))"
+
+and paste the output into `script-src` in `_headers`.
