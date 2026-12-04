@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Unrelated vendored sub-project (its own git repo)
 n8n-mcp/
+
+# Meridian self-contained preview (generated from meridian-pest/)
+meridian-preview.html
