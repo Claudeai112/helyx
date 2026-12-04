@@ -62,7 +62,9 @@
     "itemListElement": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Residential pest control" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial pest control" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ongoing pest protection plans" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Monthly pest control" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bi-monthly pest control" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Quarterly pest control" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bed bug inspection and treatment" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rodent control" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mosquito control" } }
@@ -105,6 +107,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "We use products labeled for use in homes and follow the label. If kids or pets need to stay off an area for a while, your tech will tell you how long."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I get pest control?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most Central Florida homes, every 2 months. Newer homes and condos with few pests can usually do every 3 months. Restaurants, food businesses and properties with an active problem usually need monthly service. We'll recommend a schedule after the free inspection."
       }
     },
     {
@@ -223,6 +233,7 @@
   .chips .opt{justify-content:flex-start}
   .chips.three .opt{justify-content:center;text-align:center;padding:8px}
   .chips.three .opt:has(input:checked){padding:7px}
+  .chips.three.freq{grid-template-columns:repeat(2,minmax(0,1fr))}
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
   .field label{font-size:14px;font-weight:600;color:var(--navy-ink)}
   .field label em{font-style:normal;font-weight:400;color:var(--faint)}
@@ -273,6 +284,20 @@
   .svc li svg{flex-shrink:0;margin-top:4px}
   .link{align-self:flex-start;min-height:44px;margin-top:4px;padding:0;background:none;border:0;font:700 15px Inter,system-ui,sans-serif;color:var(--green);cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
   .link:hover{color:var(--green-dark)}
+
+  /* Plans */
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+  .plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 28px 24px;background:#fff;border:1px solid var(--line);border-radius:18px}
+  .plan.pick{border:2px solid var(--green);padding:29px 27px 23px}
+  .plan .tag{position:absolute;top:-13px;left:26px;padding:4px 10px;border-radius:999px;background:var(--green);color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
+  .plan .freq{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+  .plan h3{margin:-6px 0 0;font-size:22px;line-height:28px;font-weight:800}
+  .plan .for{margin:0;font-size:15px;line-height:24px;color:var(--muted)}
+  .plan ul{margin:0;padding:16px 0 0 18px;border-top:1px solid var(--line);font-size:14.5px;line-height:22px;color:var(--muted);display:flex;flex-direction:column;gap:6px;flex:1}
+  .plan .btn{margin-top:6px;height:50px;font-size:16px}
+  .plan:not(.pick) .btn{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+  .plan:not(.pick) .btn:hover{background:var(--green-soft);color:var(--green-dark)}
+  .plans-note{margin:20px 0 0;font-size:15px;color:var(--muted)}
 
   /* Pests */
   .pest{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -338,7 +363,8 @@
   @media (max-width:900px){
     .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "form" "media";gap:24px}
     .hero-copy{padding-top:0}
-    .three,.about{grid-template-columns:minmax(0,1fr)}
+    .three,.about,.plans{grid-template-columns:minmax(0,1fr)}
+    .plans{gap:28px;max-width:560px}
     .about{gap:32px}
     .strip ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
     .strip li{justify-content:flex-start}
@@ -405,6 +431,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#plans">Plans</a>
       <a href="#pests">Pests</a>
       <a href="#how">How it works</a>
       <a href="#area">Service area</a>
@@ -499,7 +526,16 @@
             <div class="rows">
               <label class="opt"><input type="radio" name="service" value="Free on-site inspection" required><span class="bx rd"></span><span>Free on-site inspection<span class="d">We walk the property and give you a written estimate</span></span></label>
               <label class="opt"><input type="radio" name="service" value="Estimate by phone"><span class="bx rd"></span><span>Estimate by phone<span class="d">Quick call to talk through the problem and price</span></span></label>
-              <label class="opt"><input type="radio" name="service" value="Ongoing protection plan"><span class="bx rd"></span><span>Ongoing protection plan<span class="d">Regular service to keep pests out year-round</span></span></label>
+              <label class="opt"><input type="radio" name="service" value="Ongoing protection plan"><span class="bx rd"></span><span>Ongoing service plan<span class="d">We come out on a schedule to keep pests away</span></span></label>
+            </div>
+          </div>
+          <div class="group" id="freqGroup" hidden>
+            <p class="q">How often?</p>
+            <div class="chips three freq">
+              <label class="opt"><input type="radio" name="plan_frequency" value="Monthly">Every month</label>
+              <label class="opt"><input type="radio" name="plan_frequency" value="Every 2 months">Every 2 months</label>
+              <label class="opt"><input type="radio" name="plan_frequency" value="Every 3 months">Every 3 months</label>
+              <label class="opt"><input type="radio" name="plan_frequency" value="Not sure">Not sure yet</label>
             </div>
           </div>
         </fieldset>
@@ -647,18 +683,66 @@
         <h3>Ongoing protection plans</h3>
         <p>Bugs don't take the winter off in Florida. Regular service keeps them from coming back.</p>
         <ul>
-          <li>Monthly, bi-monthly or quarterly</li>
+          <li>Monthly, every 2 months or every 3 months</li>
           <li>If they come back between visits, so do we, at no charge</li>
           <li>Same tech when we can, so they know your place</li>
         </ul>
-        <button type="button" class="link" data-service="Ongoing protection plan" data-pest="Prevention only">Get a plan estimate<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a class="link" href="#plans">See plan options<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
   </div>
 </section>
 
+<!-- ============ PLANS ============ -->
+<section class="sec alt" id="plans">
+  <div class="wrap">
+    <h2>Pest control service plans</h2>
+    <p class="lead">In Florida's heat and humidity, a single spray wears off and the bugs come back. A regular plan keeps a barrier around your home or business all year. Pick how often you want us out, and we'll confirm it fits after the free inspection.</p>
+    <div class="plans">
+      <article class="plan">
+        <p class="freq">Every month</p>
+        <h3>Monthly pest control</h3>
+        <p class="for">Best for restaurants, food service, hotels and properties with an active problem.</p>
+        <ul>
+          <li>Inspection every visit</li>
+          <li>Interior and exterior treatment</li>
+          <li>Service record after each visit</li>
+          <li>Free return visit if pests come back</li>
+        </ul>
+        <button type="button" class="btn" data-service="Ongoing protection plan" data-freq="Monthly">Get a monthly plan quote</button>
+      </article>
+      <article class="plan pick">
+        <span class="tag">Most Florida homes</span>
+        <p class="freq">Every 2 months</p>
+        <h3>Bi-monthly pest control</h3>
+        <p class="for">Best for most Central Florida homes. Six visits a year keeps roaches, ants and spiders out.</p>
+        <ul>
+          <li>Exterior barrier treatment every visit</li>
+          <li>Interior treatment when you need it</li>
+          <li>Eaves swept for webs and wasp nests</li>
+          <li>Free return visit if pests come back</li>
+        </ul>
+        <button type="button" class="btn" data-service="Ongoing protection plan" data-freq="Every 2 months">Get a bi-monthly plan quote</button>
+      </article>
+      <article class="plan">
+        <p class="freq">Every 3 months</p>
+        <h3>Quarterly pest control</h3>
+        <p class="for">Best for newer homes, condos and homes with few pests that want prevention.</p>
+        <ul>
+          <li>Exterior barrier treatment every visit</li>
+          <li>Interior treatment when you need it</li>
+          <li>Eaves swept for webs and wasp nests</li>
+          <li>Free return visit if pests come back</li>
+        </ul>
+        <button type="button" class="btn" data-service="Ongoing protection plan" data-freq="Every 3 months">Get a quarterly plan quote</button>
+      </article>
+    </div>
+    <p class="plans-note">Not sure which one? Book the free inspection and we'll recommend one based on what we find.</p>
+  </div>
+</section>
+
 <!-- ============ PESTS ============ -->
-<section class="sec alt" id="pests">
+<section class="sec" id="pests">
   <div class="wrap">
     <div>
       <h2>Pests we treat in Central Florida</h2>
@@ -694,7 +778,7 @@
 </section>
 
 <!-- ============ HOW IT WORKS ============ -->
-<section class="sec" id="how">
+<section class="sec alt" id="how">
   <div class="wrap">
     <div>
       <h2 style="margin-bottom:32px">How it works</h2>
@@ -709,7 +793,7 @@
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section class="sec alt" id="about">
+<section class="sec" id="about">
   <div class="wrap about">
     <figure class="photo">
       <img src="images/bed-bug-inspection-technician.webp" srcset="images/bed-bug-inspection-technician-640.webp 640w, images/bed-bug-inspection-technician.webp 1080w" sizes="(max-width:900px) 100vw, 560px" width="1080" height="720" loading="lazy" alt="Meridian technician using a flashlight to inspect a hotel mattress for bed bugs">
@@ -724,7 +808,7 @@
 </section>
 
 <!-- ============ SERVICE AREA ============ -->
-<section class="sec" id="area">
+<section class="sec alt" id="area">
   <div class="wrap">
     <div>
       <h2>Pest control service areas</h2>
@@ -745,7 +829,7 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec alt" id="faq">
+<section class="sec" id="faq">
   <div class="wrap">
     <div>
       <h2>Pest control questions we get a lot</h2>
@@ -756,6 +840,7 @@
       <details><summary>How much does pest control cost?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>It depends on the pest, the size of the property and whether you want a one-time treatment or ongoing service. The inspection is free, and you get a written price before any work starts.</p></details>
       <details><summary>How fast can you come out?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>If it's urgent, call. We try to get out the same day or the next. Otherwise pick a day on the form and we'll confirm it.</p></details>
       <details><summary>Are your treatments safe for kids and pets?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>We use products labeled for use in homes and follow the label. If kids or pets need to stay off an area for a while, your tech will tell you how long.</p></details>
+      <details><summary>How often should I get pest control?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>For most Central Florida homes, every 2 months. Newer homes and condos with few pests can usually do every 3 months. Restaurants, food businesses and properties with an active problem usually need monthly service. We'll recommend a schedule after the free inspection.</p></details>
       <details><summary>Do I need ongoing service or just one treatment?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Depends on the pest. Some jobs are one and done. Roaches and ants in Florida usually come back without regular service. We'll tell you which one you need after we look.</p></details>
       <details><summary>Do you work with businesses and property managers?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. Restaurants, hotels, offices, warehouses and rentals. We can come before you open or after you close, and you get a service record every visit.</p></details>
       <details><summary>What areas do you serve?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Brevard, Orange, Seminole, Osceola, Volusia, Lake, Polk and Indian River counties. Close by but not on the list? Call and ask.</p></details>
@@ -785,7 +870,7 @@
       </div>
       <div>
         <h4>Services</h4>
-        <ul><li><a href="#services">Residential</a></li><li><a href="#services">Commercial</a></li><li><a href="#services">Protection plans</a></li><li><a href="#pests">Pests we treat</a></li></ul>
+        <ul><li><a href="#services">Residential</a></li><li><a href="#services">Commercial</a></li><li><a href="#plans">Service plans</a></li><li><a href="#pests">Pests we treat</a></li></ul>
       </div>
       <div>
         <h4>Company</h4>
@@ -859,6 +944,7 @@
     if(n===2){
       if(!val('urgency'))return fail('Let us know how urgent it is.');
       if(!val('service'))return fail('Choose what you would like.');
+      if(val('service')==='Ongoing protection plan'&&!val('plan_frequency'))return fail('Choose how often you want service.');
     }
     if(n===3){
       var z=document.getElementById('zip');
@@ -892,6 +978,7 @@
   // Urgent note
   form.addEventListener('change',function(e){
     if(e.target.name==='urgency')document.getElementById('urgentNote').hidden=e.target.value.indexOf('Urgent')!==0;
+    if(e.target.name==='service')syncFreq();
     if(e.target.name==='pest'&&e.target.checked){
       // "Prevention only" is exclusive with active pests
       var prev=form.querySelector('[name=pest][value="Prevention only"]');
@@ -900,6 +987,12 @@
     }
     if(err.classList.contains('on'))hideErr();
   });
+
+  function syncFreq(){
+    var on=val('service')==='Ongoing protection plan', g=document.getElementById('freqGroup');
+    g.hidden=!on;
+    if(!on)form.querySelectorAll('[name=plan_frequency]').forEach(function(x){x.checked=false;});
+  }
 
   function scrollToForm(){
     var top=document.getElementById('book').getBoundingClientRect().top+window.scrollY-84;
@@ -935,7 +1028,7 @@
     var dt=new Date(dateEl.value+'T12:00:00');
     var rows=[
       ['Pests',document.getElementById('pestsField').value],
-      ['Service',val('service')],
+      ['Service',val('service')==='Ongoing protection plan'?'Service plan, '+val('plan_frequency').toLowerCase():val('service')],
       ['Requested',dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+', '+val('time_window').toLowerCase()],
       ['Location',document.getElementById('county').value+' County, '+document.getElementById('zip').value]
     ];
@@ -947,7 +1040,7 @@
   }
 
   // Service / pest cards preselect the form
-  document.querySelectorAll('[data-pest],[data-service],[data-property]').forEach(function(b){
+  document.querySelectorAll('[data-pest],[data-service],[data-property],[data-freq]').forEach(function(b){
     if(b.tagName!=='BUTTON')return;
     b.addEventListener('click',function(){
       if(typeof cur!=='number')return scrollToForm();
@@ -956,7 +1049,8 @@
         b.dataset.pest.split(',').forEach(function(v){var x=form.querySelector('[name=pest][value="'+v+'"]');if(x)x.checked=true;});
       }
       if(b.dataset.property){var p=form.querySelector('[name=property][value="'+b.dataset.property+'"]');if(p)p.checked=true;}
-      if(b.dataset.service){var sv=form.querySelector('[name=service][value="'+b.dataset.service+'"]');if(sv)sv.checked=true;}
+      if(b.dataset.service){var sv=form.querySelector('[name=service][value="'+b.dataset.service+'"]');if(sv)sv.checked=true;syncFreq();}
+      if(b.dataset.freq){var fq=form.querySelector('[name=plan_frequency][value="'+b.dataset.freq+'"]');if(fq)fq.checked=true;}
       show(1);scrollToForm();
     });
   });
