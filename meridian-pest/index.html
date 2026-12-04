@@ -68,7 +68,7 @@
       "name": "Is the inspection really free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. A technician walks your property, identifies the pests and how they're getting in, and gives you a written estimate. There's no charge and no obligation to book treatment."
+        "text": "Yes. We look around, tell you what we found and give you a written price. If you don't book, you don't owe anything."
       }
     },
     {
@@ -76,7 +76,7 @@
       "name": "How fast can you come out?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pick \"Urgent\" on the form or call us, and we'll do our best to get to you the same or next day. For everything else, choose a day that works and we'll confirm the time with you."
+        "text": "If it's urgent, call. We try to get out the same day or the next. Otherwise pick a day on the form and we'll confirm it."
       }
     },
     {
@@ -84,7 +84,7 @@
       "name": "Are your treatments safe for kids and pets?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We use products labeled for residential use and apply them as directed. Your technician will tell you if anyone needs to stay off a treated area and for how long."
+        "text": "We use products labeled for use in homes and follow the label. If kids or pets need to stay off an area for a while, your tech will tell you how long."
       }
     },
     {
@@ -92,7 +92,7 @@
       "name": "Do I need ongoing service or just one treatment?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the pest and your property. Some problems are solved with one treatment. In Florida's climate, most homes stay pest-free longer with regular service. We'll tell you honestly which one makes sense after the inspection."
+        "text": "Depends on the pest. Some jobs are one and done. Roaches and ants in Florida usually come back without regular service. We'll tell you which one you need after we look."
       }
     },
     {
@@ -100,7 +100,7 @@
       "name": "Do you work with businesses and property managers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We service restaurants, hotels, offices, warehouses and rental properties, schedule around your hours and provide service records after each visit."
+        "text": "Yes. Restaurants, hotels, offices, warehouses and rentals. We can come before you open or after you close, and you get a service record every visit."
       }
     },
     {
@@ -108,7 +108,7 @@
       "name": "What areas do you serve?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Central Florida, including Brevard, Orange, Seminole, Osceola, Volusia, Lake, Polk and Indian River counties. If you're nearby and not sure, send us your ZIP code."
+        "text": "Brevard, Orange, Seminole, Osceola, Volusia, Lake, Polk and Indian River counties. Close by but not on the list? Call and ask."
       }
     }
   ]
@@ -156,8 +156,8 @@
   .hbtn:hover{background:var(--green-dark);color:#fff}
 
   /* Hero */
-  .hero{background:linear-gradient(180deg,#EEF2F9 0%,#F6F8FB 100%);padding:56px 0 80px}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-areas:"copy form" "media form";gap:28px 56px;align-items:start}
+  .hero{background:var(--bg);padding:56px 0 80px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-areas:"copy form" "media form";grid-template-rows:auto 1fr;gap:28px 56px;align-items:start}
   .hero-copy{grid-area:copy;display:flex;flex-direction:column;gap:18px;padding-top:12px}
   .hero-media{grid-area:media}
   .hero-form{grid-area:form}
@@ -168,6 +168,7 @@
   .ticks li{display:flex;align-items:center;gap:7px}
   .photo{margin:0;border-radius:16px;overflow:hidden;background:#dfe5ef;box-shadow:var(--shadow)}
   .photo img{width:100%;height:auto;aspect-ratio:801/399}
+  .since{margin:0;font-size:15px;font-weight:600;color:var(--navy-ink)}
   .callrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:15px;color:var(--muted)}
   .callrow a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);text-decoration:none}
 
@@ -242,12 +243,13 @@
   /* Services */
   .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .svc{display:flex;flex-direction:column;gap:12px;padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;transition:box-shadow .2s,border-color .2s,transform .2s}
-  .svc:hover{border-color:#BFD9C9;box-shadow:0 10px 28px rgba(14,35,80,.08);transform:translateY(-2px)}
+  
   .svc .ic{width:48px;height:48px;border-radius:12px;background:var(--green-chip);display:flex;align-items:center;justify-content:center}
   .svc h3{margin:4px 0 0;font-size:20px;line-height:26px;font-weight:800}
   .svc p{margin:0;font-size:15px;line-height:24px;color:var(--muted)}
   .svc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px;flex:1}
-  .svc li{display:flex;gap:8px;align-items:flex-start}
+  .svc ul{padding-left:18px;list-style:disc;color:var(--muted)}
+  .svc li{display:list-item}
   .svc li svg{flex-shrink:0;margin-top:4px}
   .link{align-self:flex-start;min-height:44px;margin-top:4px;padding:0;background:none;border:0;font:700 15px Inter,system-ui,sans-serif;color:var(--green);cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
   .link:hover{color:var(--green-dark)}
@@ -280,7 +282,7 @@
   .area-note{margin:20px 0 0;font-size:15px;color:var(--muted);text-align:center}
 
   /* FAQ */
-  .faq{max-width:840px;margin:0 auto;border-top:1px solid var(--line)}
+  .faq{max-width:840px;border-top:1px solid var(--line)}
   .faq details{border-bottom:1px solid var(--line)}
   .faq summary{list-style:none;cursor:pointer;min-height:68px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:17px;line-height:24px;font-weight:700;color:var(--navy-ink)}
   .faq summary::-webkit-details-marker{display:none}
@@ -401,15 +403,10 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Central Florida pest control</span>
-      <h1>Pest control for Central Florida <span>homes and businesses</span></h1>
-      <p class="sub">Roaches, ants, rodents, mosquitoes, bed bugs and wildlife. We inspect your property, show you what we find and build a plan around it. Book a free walk-around in about a minute.</p>
-      <ul class="ticks">
-        <li><svg width="16" height="16" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Free inspection</li>
-        <li><svg width="16" height="16" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>20+ years experience</li>
-        <li><svg width="16" height="16" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Homes &amp; businesses</li>
-      </ul>
-      <div class="callrow">Rather talk to someone? <a href="tel:+13215451617"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call 321-545-1617</a></div>
+      <h1>Pest control in Central Florida</h1>
+      <p class="sub">Roaches in the kitchen, rats in the attic, mosquitoes all over the lanai. Book a free inspection and we'll come out, find where they're getting in and tell you what it takes to fix it.</p>
+      <p class="since">We've been doing pest control for homes and businesses for over 20 years.</p>
+      <div class="callrow">Rather just call? <a href="tel:+13215451617"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call 321-545-1617</a></div>
     </div>
 
     <figure class="hero-media photo">
@@ -593,62 +590,46 @@
         <button type="button" class="btn" id="next">Continue<svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <div class="lock" id="lock">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17804C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          No cost, no obligation. Your info stays with Meridian.
+          Free. We never share your info.
         </div>
       </form>
     </div>
   </div>
 </section>
 
-<!-- ============ TRUST STRIP ============ -->
-<section class="strip" aria-label="Why Meridian">
-  <div class="wrap">
-    <ul>
-      <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD3A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span><span><b>20+ years</b><span>Residential &amp; commercial</span></span></li>
-      <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD3A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span><b>Free inspection</b><span>Written estimate, no obligation</span></span></li>
-      <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD3A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span><b>Plans that fit</b><span>One-time or ongoing</span></span></li>
-      <li><span class="ic"><svg width="20" height="20" aria-hidden="true" style="color:#7FD3A5"><use href="#i-pin"/></svg></span><span><b>Central Florida</b><span>Local team, local pests</span></span></li>
-    </ul>
-  </div>
-</section>
-
 <!-- ============ SERVICES ============ -->
 <section class="sec" id="services">
   <div class="wrap">
-    <span class="eyebrow">Services</span>
-    <h2>Pest control services</h2>
-    <p class="lead">Every property is different. We start with an inspection, then recommend only what your home or business needs.</p>
+    <h2>Services</h2>
+    <p class="lead">Every job starts with an inspection. Once we know what you're dealing with, we'll tell you what we recommend and what it costs.</p>
     <div class="three">
       <article class="svc">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17804C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
         <h3>Residential pest control</h3>
-        <p>For houses, condos and rentals. We treat inside and out, seal common entry points and tell you what to watch for between visits.</p>
+        <p>Houses, condos and rentals. We treat inside and out and seal up the gaps pests use to get in.</p>
         <ul>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Interior and exterior treatment</li>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Kitchens, garages, attics and lanais</li>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Safe around kids and pets when used as directed</li>
+          <li>Interior and exterior treatment</li>
+          <li>Kitchens, garages, attics and lanais</li>
+          <li>We'll tell you if anything needs to dry before kids or pets go back in</li>
         </ul>
         <button type="button" class="link" data-property="Home" data-service="Free on-site inspection">Book a home inspection<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
       <article class="svc">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17804C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><path d="M10 22v-4h4v4"/></svg></span>
         <h3>Commercial pest control</h3>
-        <p>For restaurants, hotels, offices, property managers and warehouses. Scheduled service that protects your reputation and keeps you ready for inspections.</p>
+        <p>Restaurants, hotels, offices, warehouses and property managers. We work around your hours.</p>
         <ul>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Service around your business hours</li>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Service records after every visit</li>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Bed bug checks for hotels and rentals</li>
+          <li>Service around your business hours</li>
+          <li>Service records after every visit</li>
+          <li>Bed bug checks for hotels and rentals</li>
         </ul>
         <button type="button" class="link" data-property="Business" data-service="Free on-site inspection">Book a business walk-through<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
       <article class="svc">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17804C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
         <h3>Ongoing protection plans</h3>
-        <p>Florida's heat and rain keep pests active all year. A plan built around your property's conditions stops problems before they start.</p>
+        <p>Bugs don't take the winter off in Florida. Regular service keeps them from coming back.</p>
         <ul>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Monthly, bi-monthly or quarterly</li>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Free re-service between visits if pests return</li>
-          <li><svg width="14" height="14" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>One point of contact who knows your property</li>
+          <li>Monthly, bi-monthly or quarterly</li>
+          <li>If they come back between visits, so do we, at no charge</li>
+          <li>Same tech when we can, so they know your place</li>
         </ul>
         <button type="button" class="link" data-service="Ongoing protection plan" data-pest="Prevention only">Get a plan estimate<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
@@ -659,34 +640,33 @@
 <!-- ============ PESTS ============ -->
 <section class="sec alt" id="pests">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Pests we treat</span>
-      <h2>Common Central Florida pests</h2>
-      <p class="lead">If it crawls, flies or nests where it shouldn't, we can help. Tap a group to start a request.</p>
+    <div>
+      <h2>Pests we treat</h2>
+      <p class="lead">These are the calls we get most around Central Florida. Don't see yours? Call anyway.</p>
     </div>
     <div class="three">
       <article class="pest">
         <figure><img src="images/roaches-rodents-ants.webp" srcset="images/roaches-rodents-ants-640.webp 640w, images/roaches-rodents-ants.webp 1080w" sizes="(max-width:900px) 100vw, 380px" width="1080" height="720" loading="lazy" alt="American cockroach, a brown rat and a carpenter ant"></figure>
         <div class="bd">
           <h3>Roaches, rodents &amp; ants</h3>
-          <p>American and German roaches, rats in attics and walls, fire ants and ghost ants. We find where they get in and where they nest, not just where you see them.</p>
-          <button type="button" class="link" data-pest="Roaches,Rats or mice,Ants">Get help with these<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p>American and German roaches, roof rats, fire ants and ghost ants. Spraying where you see them isn't enough. We go after where they nest.</p>
+          <button type="button" class="link" data-pest="Roaches,Rats or mice,Ants">Book an inspection<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </article>
       <article class="pest">
         <figure><img src="images/mosquitoes-flies.webp" srcset="images/mosquitoes-flies-640.webp 640w, images/mosquitoes-flies.webp 1080w" sizes="(max-width:900px) 100vw, 380px" width="1080" height="720" loading="lazy" alt="Close-up photos of a mosquito, a small fly and a house fly"></figure>
         <div class="bd">
           <h3>Mosquitoes &amp; flies</h3>
-          <p>Yard mosquito treatments so you can use your lanai and pool again, plus fly control for homes, restaurants and dumpster areas.</p>
-          <button type="button" class="link" data-pest="Mosquitoes,Flies">Get help with these<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p>Yard treatments that cut down mosquitoes around the pool and lanai. Fly control for homes, kitchens and dumpster areas.</p>
+          <button type="button" class="link" data-pest="Mosquitoes,Flies">Book an inspection<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </article>
       <article class="pest">
         <figure><img src="images/wildlife-bats-bed-bugs.webp" srcset="images/wildlife-bats-bed-bugs-640.webp 640w, images/wildlife-bats-bed-bugs.webp 1080w" sizes="(max-width:900px) 100vw, 380px" width="1080" height="720" loading="lazy" alt="A raccoon on a roof edge, a bat in flight and bed bugs on fabric"></figure>
         <div class="bd">
           <h3>Wildlife, bats &amp; bed bugs</h3>
-          <p>Raccoons and bats in attics and soffits, and bed bug inspections and treatment for homes, hotels and rentals.</p>
-          <button type="button" class="link" data-pest="Wildlife or bats,Bed bugs">Get help with these<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p>Raccoons and bats getting into attics and soffits. Bed bug inspections and treatment for homes, hotels and rentals.</p>
+          <button type="button" class="link" data-pest="Wildlife or bats,Bed bugs">Book an inspection<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </article>
     </div>
@@ -696,15 +676,14 @@
 <!-- ============ HOW IT WORKS ============ -->
 <section class="sec" id="how">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">How it works</span>
-      <h2>From first call to pest-free</h2>
-      <p class="lead">Three steps. No pressure and no obligation.</p>
+    <div>
+      <h2 style="margin-bottom:32px">How it works</h2>
+      
     </div>
     <div class="three">
-      <div class="tile"><span class="num">1</span><h3>Book a free walk-around</h3><p>Tell us what you're seeing and pick a day. We confirm the time by phone or text.</p></div>
-      <div class="tile"><span class="num">2</span><h3>We inspect and explain</h3><p>A technician walks the property, shows you what they find and gives you a written estimate on the spot.</p></div>
-      <div class="tile"><span class="num">3</span><h3>Treatment that fits</h3><p>Choose a one-time treatment or an ongoing plan. If pests come back between visits, so do we.</p></div>
+      <div class="tile"><span class="num">1</span><h3>You book a time</h3><p>Fill out the form or call. We'll text or call to lock in the time.</p></div>
+      <div class="tile"><span class="num">2</span><h3>We come take a look</h3><p>A tech walks the property with you and gives you a written price before you leave. The inspection is free.</p></div>
+      <div class="tile"><span class="num">3</span><h3>We treat it</h3><p>One-time or ongoing, your call. If you're on a plan and they come back, so do we.</p></div>
     </div>
   </div>
 </section>
@@ -716,16 +695,10 @@
       <img src="images/bed-bug-inspection-technician.webp" srcset="images/bed-bug-inspection-technician-640.webp 640w, images/bed-bug-inspection-technician.webp 1080w" sizes="(max-width:900px) 100vw, 560px" width="1080" height="720" loading="lazy" alt="Meridian technician using a flashlight to inspect a hotel mattress for bed bugs">
     </figure>
     <div>
-      <span class="eyebrow">About Meridian</span>
-      <h2>Local pest control, done carefully</h2>
-      <p>Meridian Pest Management brings more than 20 years of residential and commercial pest control experience to homes and businesses across Central Florida.</p>
-      <p>No two properties have the same problem, so we don't sell the same plan to everyone. We look at your building, your yard and the pests you're dealing with, then explain exactly what we'll do and why. You get clear answers, a fair price and a team that shows up when it says it will.</p>
-      <ul class="facts">
-        <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Inspection before any treatment</li>
-        <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Written estimates, no surprises</li>
-        <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Homes, rentals and businesses</li>
-        <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>Fast response for urgent problems</li>
-      </ul>
+      <h2>About Meridian</h2>
+      <p>We've spent over 20 years doing residential and commercial pest control in Central Florida.</p>
+      <p>We don't sell everyone the same plan. We look at your place first, explain what we found and what we'd do about it, and give you the price in writing. If something changes, we'll tell you before it shows up on a bill.</p>
+      <p style="margin:0"><a class="link" href="#book" style="display:inline-flex">Book a free inspection<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </div>
 </section>
@@ -733,40 +706,38 @@
 <!-- ============ SERVICE AREA ============ -->
 <section class="sec" id="area">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Service area</span>
-      <h2>Serving Central Florida</h2>
-      <p class="lead">Pest control for homes and businesses in these counties and the cities around them.</p>
+    <div>
+      <h2>Where we work</h2>
+      <p class="lead">We cover these counties in Central Florida.</p>
     </div>
     <ul class="area">
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Brevard County</li>
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Orange County</li>
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Seminole County</li>
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Osceola County</li>
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Volusia County</li>
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Lake County</li>
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Polk County</li>
-      <li><svg width="18" height="18" style="color:var(--green)" aria-hidden="true"><use href="#i-pin"/></svg>Indian River County</li>
+      <li>Brevard County</li>
+      <li>Orange County</li>
+      <li>Seminole County</li>
+      <li>Osceola County</li>
+      <li>Volusia County</li>
+      <li>Lake County</li>
+      <li>Polk County</li>
+      <li>Indian River County</li>
     </ul>
-    <p class="area-note">Not sure if you're covered? <a href="tel:+13215451617">Call 321-545-1617</a> or <a href="#book">send your ZIP code</a>.</p>
+    <p class="area-note" style="text-align:left">Not sure if you're covered? <a href="tel:+13215451617">Call 321-545-1617</a> or <a href="#book">send your ZIP code</a>.</p>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
 <section class="sec alt" id="faq">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">FAQ</span>
-      <h2>Common questions</h2>
-      <p class="lead">Don't see yours? Call us at 321-545-1617.</p>
+    <div>
+      <h2>Questions we get a lot</h2>
+      <p class="lead">Anything else, just call 321-545-1617.</p>
     </div>
     <div class="faq">
-      <details><summary>Is the inspection really free?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. A technician walks your property, identifies the pests and how they're getting in, and gives you a written estimate. There's no charge and no obligation to book treatment.</p></details>
-      <details><summary>How fast can you come out?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Pick "Urgent" on the form or call us, and we'll do our best to get to you the same or next day. For everything else, choose a day that works and we'll confirm the time with you.</p></details>
-      <details><summary>Are your treatments safe for kids and pets?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>We use products labeled for residential use and apply them as directed. Your technician will tell you if anyone needs to stay off a treated area and for how long.</p></details>
-      <details><summary>Do I need ongoing service or just one treatment?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>It depends on the pest and your property. Some problems are solved with one treatment. In Florida's climate, most homes stay pest-free longer with regular service. We'll tell you honestly which one makes sense after the inspection.</p></details>
-      <details><summary>Do you work with businesses and property managers?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. We service restaurants, hotels, offices, warehouses and rental properties, schedule around your hours and provide service records after each visit.</p></details>
-      <details><summary>What areas do you serve?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Central Florida, including Brevard, Orange, Seminole, Osceola, Volusia, Lake, Polk and Indian River counties. If you're nearby and not sure, send us your ZIP code.</p></details>
+      <details><summary>Is the inspection really free?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. We look around, tell you what we found and give you a written price. If you don't book, you don't owe anything.</p></details>
+      <details><summary>How fast can you come out?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>If it's urgent, call. We try to get out the same day or the next. Otherwise pick a day on the form and we'll confirm it.</p></details>
+      <details><summary>Are your treatments safe for kids and pets?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>We use products labeled for use in homes and follow the label. If kids or pets need to stay off an area for a while, your tech will tell you how long.</p></details>
+      <details><summary>Do I need ongoing service or just one treatment?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Depends on the pest. Some jobs are one and done. Roaches and ants in Florida usually come back without regular service. We'll tell you which one you need after we look.</p></details>
+      <details><summary>Do you work with businesses and property managers?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. Restaurants, hotels, offices, warehouses and rentals. We can come before you open or after you close, and you get a service record every visit.</p></details>
+      <details><summary>What areas do you serve?<svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Brevard, Orange, Seminole, Osceola, Volusia, Lake, Polk and Indian River counties. Close by but not on the list? Call and ask.</p></details>
     </div>
   </div>
 </section>
@@ -774,8 +745,8 @@
 <!-- ============ CTA ============ -->
 <section class="cta">
   <div class="wrap">
-    <h2>Seeing pests? Let's take a look.</h2>
-    <p>Book a free inspection online or talk to us now.</p>
+    <h2>Got a pest problem?</h2>
+    <p>Call us or book a free inspection online.</p>
     <div class="cta-row">
       <a class="b1" href="#book">Book a free inspection<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="b2" href="tel:+13215451617"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>321-545-1617</a>
@@ -789,7 +760,7 @@
     <div class="fgrid">
       <div>
         <div class="fbrand"><img src="images/meridian-mark.png" width="58" height="28" alt=""><b>MERIDIAN</b></div>
-        <p style="margin:0;max-width:320px">Residential and commercial pest control for Central Florida homes and businesses.</p>
+        <p style="margin:0;max-width:320px">Pest control for homes and businesses in Central Florida.</p>
       </div>
       <div>
         <h4>Services</h4>
